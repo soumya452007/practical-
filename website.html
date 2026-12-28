@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Store — Modern E-Commerce Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ========== Fitosauna-Inspired Theme Variables & Reset ========== */
+        /* Core published tokens: Dark Amber (#D2942D) & Chalk Black (#27221A) */
+        :root {
+            --bg: #f5f0e8;
+            /* Warm organic cream */
+            --bg-alt: #ede5d8;
+            /* Soft linen section tint */
+            --surface: #fbf8f3;
+            /* Elevated ivory surface */
+            --text: #27221a;
+            /* Chalk black / deep charcoal */
+            --text-soft: #3d352a;
+            /* Soft espresso */
+            --muted: #6e6254;
+            /* Warm taupe */
+            --border: #ddd3c3;
+            /* Hairline sand border */
+            --border-dark: #3f3629;
+            /* Hairline border on dark surfaces */
+            --primary: #d2942d;
+            /* Dark amber / warm gold */
+            --primary-dark: #b67c1f;
+            /* Deeper burnished amber */
+            --primary-soft: rgba(210, 148, 45, 0.14);
+            --ink-light: #f3ede2;
+            /* Cream ink on dark backgrounds */
+            --ink-muted: #b6aa98;
+            /* Muted sand ink on dark backgrounds */
+            --radius: 6px;
+            /* Architectural soft-sharp edges */
+            --radius-lg: 10px;
+            --shadow-sm: 0 2px 12px rgba(39, 34, 26, 0.05);
+            --shadow-md: 0 18px 42px rgba(39, 34, 26, 0.1);
+            --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+            --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--text);
+            background-image:
+                linear-gradient(90deg, rgba(24, 20, 15, 0.78) 0%, rgba(24, 20, 15, 0.46) 55%, rgba(24, 20, 15, 0.32) 100%),
+                url("./bg.jpg");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3.editorial {
+            font-family: var(--font-display);
+            font-weight: 500;
+            letter-spacing: -0.015em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        /* ========== Announcement Bar ========== */
+        .announcement {
+            background: var(--text);
+            color: var(--ink-light);
+            text-align: center;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .announcement strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* ========== Header & Navbar ========== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245, 240, 232, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            height: 76px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+        }
+
+        .logo-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--text);
+            color: var(--primary);
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            border: 1px solid var(--primary);
+        }
+
+        .logo span {
+            color: var(--primary-dark);
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 4px 0;
+            transition: color var(--transition);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 14px;
+            gap: 8px;
+            transition: border-color var(--transition), background var(--transition);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            background: var(--surface);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 0.84rem;
+            width: 155px;
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        .search-box input::placeholder {
+            color: var(--muted);
+        }
+
+        .cart-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--text);
+            color: var(--ink-light);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background var(--transition), color var(--transition), transform var(--transition);
+        }
+
+        .cart-btn:hover {
+            background: var(--primary);
+            color: var(--text);
+            transform: translateY(-1px);
+        }
+
+        .cart-count {
+            background: var(--primary);
+            color: var(--text);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .cart-btn:hover .cart-count {
+            background: var(--text);
+            color: var(--primary);
+        }
+
+        /* ========== CSS-Only Cart Drawer ========== */
+        .cart-toggle {
+            display: none;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(39, 34, 26, 0.58);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+            z-index: 200;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 100%;
+            max-width: 380px;
+            height: 100vh;
+            background: var(--surface);
+            border-left: 1px solid var(--border);
+            box-shadow: -12px 0 40px rgba(39, 34, 26, 0.18);
+            z-index: 210;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cart-toggle:checked~.cart-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-toggle:checked~.cart-drawer {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 600;
+        }
+
+        .cart-close {
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--muted);
+            padding: 2px 8px;
+            border-radius: 50%;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .cart-close:hover {
+            background: var(--bg-alt);
+            color: var(--text);
+        }
+
+        .cart-items {
+            flex: 1;
+            padding: 22px 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.94rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .cart-item-info p {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.92rem;
+            margin-top: 6px;
+        }
+
+        .cart-footer {
+            padding: 22px 24px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .cart-total span:last-child {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* ========== Buttons ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 28px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--text);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(210, 148, 45, 0.28);
+        }
+
+        .btn-dark {
+            background: var(--text);
+            color: var(--ink-light);
+        }
+
+        .btn-dark:hover {
+            background: var(--primary);
+            color: var(--text);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* ========== Hero Section (Full-Screen Background) ========== */
+        .hero {
+            width: 100%;
+            min-height: calc(100vh - 114px);
+            display: flex;
+            align-items: center;
+            padding: 64px 0;
+        }
+
+        .hero-card {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 48px;
+            background: transparent;
+            color: var(--ink-light);
+            padding: 20px 0;
+            position: relative;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            border: 1px solid rgba(210, 148, 45, 0.45);
+            background: rgba(210, 148, 45, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 4.8vw, 3.9rem);
+            line-height: 1.06;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #fbf7ef;
+        }
+
+        .hero-content h1 em {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            color: var(--ink-muted);
+            font-size: 1rem;
+            max-width: 470px;
+            margin-bottom: 34px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons .btn-outline {
+            color: var(--ink-light);
+            border-color: rgba(243, 237, 226, 0.28);
+        }
+
+        .hero-buttons .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(210, 148, 45, 0.08);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 38px;
+            border-top: 1px solid var(--border-dark);
+            padding-top: 24px;
+        }
+
+        .hero-stats strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--primary);
+        }
+
+        .hero-stats span {
+            font-size: 0.72rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-showcase {
+            background: rgba(39, 34, 26, 0.56);
+            border: 1px solid rgba(210, 148, 45, 0.42);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+        }
+
+        .hero-showcase svg {
+            width: 176px;
+            height: 176px;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.38));
+        }
+
+        .hero-showcase .showcase-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .hero-showcase h3 {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 500;
+            color: #fbf7ef;
+            margin-bottom: 4px;
+        }
+
+        .hero-showcase p {
+            font-size: 0.84rem;
+            color: var(--ink-muted);
+            margin-bottom: 14px;
+        }
+
+        .showcase-price {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary);
+            border-top: 1px solid var(--border-dark);
+            padding-top: 14px;
+        }
+
+        /* ========== Section Headings ========== */
+        section {
+            padding: 58px 0;
+        }
+
+        section:not(.hero) {
+            background-color: rgba(245, 240, 232, 0.94);
+            backdrop-filter: blur(2px);
+        }
+
+        #categories {
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 34px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 3vw, 2.55rem);
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 0.94rem;
+            margin-top: 6px;
+        }
+
+        /* ========== Warm Organic Surface Tones ========== */
+        .tone-sand {
+            background: #ebe1d0;
+        }
+
+        .tone-amber {
+            background: #f2e4c9;
+        }
+
+        .tone-clay {
+            background: #eadccf;
+        }
+
+        .tone-espresso {
+            background: #e3dbd0;
+        }
+
+        .tone-olive {
+            background: #e4e3d5;
+        }
+
+        .tone-linen {
+            background: #efe9df;
+        }
+
+        .tone-gold {
+            background: #f0e0c1;
+        }
+
+        .tone-walnut {
+            background: #e5d8c8;
+        }
+
+        /* ========== Categories ========== */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            border: 1px solid rgba(39, 34, 26, 0.08);
+            flex-shrink: 0;
+        }
+
+        .category-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .category-card span {
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ========== CSS-Only Filter Tabs ========== */
+        .filter-radio {
+            display: none;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-tab {
+            padding: 9px 20px;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid var(--border);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .filter-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        #filter-all:checked~.filter-tabs label[for="filter-all"],
+        #filter-electronics:checked~.filter-tabs label[for="filter-electronics"],
+        #filter-fashion:checked~.filter-tabs label[for="filter-fashion"],
+        #filter-accessories:checked~.filter-tabs label[for="filter-accessories"] {
+            background: var(--text);
+            border-color: var(--text);
+            color: var(--primary);
+        }
+
+        #filter-electronics:checked~.products-grid .product-card:not(.cat-electronics),
+        #filter-fashion:checked~.products-grid .product-card:not(.cat-fashion),
+        #filter-accessories:checked~.products-grid .product-card:not(.cat-accessories) {
+            display: none;
+        }
+
+        /* ========== Products Grid ========== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-media {
+            position: relative;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-media svg {
+            width: 118px;
+            height: 118px;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .product-card:hover .product-media svg {
+            transform: scale(1.07);
+        }
+
+        .badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .badge-amber {
+            background: var(--primary);
+            color: var(--text);
+        }
+
+        .badge-dark {
+            background: var(--text);
+            color: var(--ink-light);
+        }
+
+        .badge-outline {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .product-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-cat {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin-bottom: 6px;
+        }
+
+        .product-title {
+            font-family: var(--font-display);
+            font-size: 1.32rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .product-rating {
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+            letter-spacing: 0.08em;
+        }
+
+        .product-rating span {
+            color: var(--muted);
+            letter-spacing: 0;
+            margin-left: 4px;
+        }
+
+        .product-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .price-group {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .price-now {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .price-old {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .add-btn {
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: var(--text);
+            color: var(--ink-light);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: 1px solid var(--text);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--text);
+        }
+
+        /* ========== Promo Banner ========== */
+        .promo-banner {
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 44px 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .promo-banner h2 {
+            font-size: clamp(1.75rem, 3vw, 2.3rem);
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .promo-banner p {
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .promo-code {
+            display: inline-block;
+            background: var(--surface);
+            border: 1px dashed var(--primary-dark);
+            color: var(--text);
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.1em;
+        }
+
+        /* ========== Features Strip ========== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px 22px;
+            text-align: center;
+            transition: border-color var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            border: 1px solid rgba(210, 148, 45, 0.45);
+            background: var(--primary-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .feature-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.32rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* ========== Newsletter (Dark Chalk Black Block) ========== */
+        .newsletter {
+            background:
+                radial-gradient(circle at 15% 50%, rgba(210, 148, 45, 0.14) 0%, transparent 45%),
+                var(--text);
+            color: var(--ink-light);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 58px 40px;
+            text-align: center;
+        }
+
+        .newsletter .eyebrow {
+            color: var(--primary);
+        }
+
+        .newsletter h2 {
+            font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+            margin-bottom: 10px;
+            color: #fbf7ef;
+        }
+
+        .newsletter p {
+            color: var(--ink-muted);
+            margin-bottom: 28px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 13px 20px;
+            border-radius: 999px;
+            border: 1px solid var(--border-dark);
+            background: rgba(251, 248, 243, 0.06);
+            color: var(--ink-light);
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color var(--transition);
+        }
+
+        .newsletter-form input::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--primary);
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            background: rgba(31, 27, 20, 0.96);
+            color: var(--ink-light);
+            margin-top: 0;
+            padding: 64px 0 28px;
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 42px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .footer-brand p {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            max-width: 290px;
+        }
+
+        footer h4 {
+            color: var(--primary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        footer li {
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+        }
+
+        footer li a {
+            color: var(--ink-muted);
+            transition: color var(--transition);
+        }
+
+        footer li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 24px;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 1024px) {
+
+            .categories-grid,
+            .products-grid,
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-card {
+                grid-template-columns: 1fr;
+                padding: 20px 0;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons,
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 720px) {
+            body {
+                background-attachment: scroll;
+            }
+
+            .nav-links,
+            .search-box {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 44px 0;
+            }
+
+            .hero-card {
+                padding: 12px 0;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .categories-grid,
+            .products-grid,
+            .features-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promo-banner,
+            .newsletter {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- CSS-Only Cart Drawer Toggle -->
+    <input type="checkbox" id="cart-toggle" class="cart-toggle" aria-label="Toggle shopping cart">
+
+    <!-- Announcement Bar -->
+    <div class="announcement">
+        Complimentary express shipping on orders above ₹999 &bull; Use code <strong>DEMO15</strong> for 15% off
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="container navbar">
+            <a href="#home" class="logo">
+                <span class="logo-mark">D</span>
+                Demo <span>Store</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#products">Collection</a></li>
+                    <li><a href="#deals">Offers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <form class="search-box" action="#products">
+                    <span aria-hidden="true">⌕</span>
+                    <input type="search" placeholder="Search collection...">
+                </form>
+                <label for="cart-toggle" class="cart-btn">
+                    <span>Cart</span>
+                    <span class="cart-count">2</span>
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-Over Shopping Cart Drawer (Pure CSS) -->
+    <label for="cart-toggle" class="cart-overlay" aria-hidden="true"></label>
+    <aside class="cart-drawer" aria-label="Shopping cart">
+        <div class="cart-header">
+            <h3>Your Selection (2)</h3>
+            <label for="cart-toggle" class="cart-close" aria-label="Close cart">&times;</label>
+        </div>
+        <div class="cart-items">
+            <div class="cart-item">
+                <div class="cart-item-thumb tone-sand">
+                    <svg viewBox="0 0 64 64" width="38" height="38" fill="none" stroke="#27221a" stroke-width="2.5">
+                        <path d="M14 36v-6a18 18 0 0 1 36 0v6" stroke-linecap="round" />
+                        <rect x="10" y="34" width="10" height="18" rx="4" fill="#d2942d" />
+                        <rect x="44" y="34" width="10" height="18" rx="4" fill="#d2942d" />
+                    </svg>
+                </div>
+                <div class="cart-item-info">
+                    <h4>Wireless ANC Headphones</h4>
+                    <p>Qty: 1 &bull; Dark Amber</p>
+                    <div class="cart-item-price">₹4,999</div>
+                </div>
+            </div>
+            <div class="cart-item">
+                <div class="cart-item-thumb tone-amber">
+                    <svg viewBox="0 0 64 64" width="38" height="38" fill="none" stroke="#27221a" stroke-width="2.5">
+                        <rect x="20" y="16" width="24" height="32" rx="6" fill="#d2942d" />
+                        <line x1="25" y1="8" x2="39" y2="8" stroke-linecap="round" />
+                        <line x1="25" y1="56" x2="39" y2="56" stroke-linecap="round" />
+                        <polyline points="32,24 32,32 37,35" stroke="#fbf8f3" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="cart-item-info">
+                    <h4>Smart Fitness Watch Pro</h4>
+                    <p>Qty: 1 &bull; Brushed Gold</p>
+                    <div class="cart-item-price">₹3,299</div>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span>₹8,298</span>
+            </div>
+            <a href="#products" class="btn btn-primary btn-full">Proceed to Checkout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-card">
+                    <div class="hero-content">
+                        <span class="hero-tag">Autumn — Winter Collection 2026</span>
+                        <h1>Crafted Objects for <em>Everyday</em> Living.</h1>
+                        <p>A refined selection of warm, tactile essentials — blending timeless materials, thoughtful
+                            engineering, and quiet luxury for modern homes and wardrobes.</p>
+                        <div class="hero-buttons">
+                            <a href="#products" class="btn btn-primary">Explore Collection &rarr;</a>
+                            <a href="#deals" class="btn btn-outline">Seasonal Offers</a>
+                        </div>
+                        <div class="hero-stats">
+                            <div>
+                                <strong>50K+</strong>
+                                <span>Discerning Buyers</span>
+                            </div>
+                            <div>
+                                <strong>1,200+</strong>
+                                <span>Curated Goods</span>
+                            </div>
+                            <div>
+                                <strong>4.9★</strong>
+                                <span>Customer Rating</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="hero-showcase">
+                            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="100" r="80" fill="rgba(210,148,45,0.14)"
+                                    stroke="rgba(210,148,45,0.35)" stroke-width="1" />
+                                <path d="M48 112V94a52 52 0 0 1 104 0v18" stroke="#f3ede2" stroke-width="11"
+                                    stroke-linecap="round" />
+                                <rect x="36" y="106" width="28" height="50" rx="12" fill="#d2942d" stroke="#f3ede2"
+                                    stroke-width="3" />
+                                <rect x="136" y="106" width="28" height="50" rx="12" fill="#d2942d" stroke="#f3ede2"
+                                    stroke-width="3" />
+                                <circle cx="100" cy="158" r="5" fill="#d2942d" />
+                            </svg>
+                            <div class="showcase-label">Signature Edition</div>
+                            <h3>Studio ANC Pro</h3>
+                            <p>40-hour battery &bull; Spatial Audio</p>
+                            <div class="showcase-price">₹4,999</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">Departments</span>
+                        <h2>Curated Categories</h2>
+                        <p>Explore essentials selected for craft, longevity, and calm utility</p>
+                    </div>
+                </div>
+                <div class="categories-grid">
+                    <a href="#products" class="category-card">
+                        <div class="category-icon tone-sand">🎧</div>
+                        <div>
+                            <h3>Electronics</h3>
+                            <span>320+ items</span>
+                        </div>
+                    </a>
+                    <a href="#products" class="category-card">
+                        <div class="category-icon tone-clay">🧥</div>
+                        <div>
+                            <h3>Fashion</h3>
+                            <span>480+ items</span>
+                        </div>
+                    </a>
+                    <a href="#products" class="category-card">
+                        <div class="category-icon tone-amber">🎒</div>
+                        <div>
+                            <h3>Accessories</h3>
+                            <span>210+ items</span>
+                        </div>
+                    </a>
+                    <a href="#products" class="category-card">
+                        <div class="category-icon tone-olive">⌚</div>
+                        <div>
+                            <h3>Wearables</h3>
+                            <span>140+ items</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section with Pure CSS Filtering -->
+        <section id="products">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="eyebrow">The Collection</span>
+                        <h2>Signature Products</h2>
+                        <p>Handpicked pieces finished in natural, enduring tones</p>
+                    </div>
+                </div>
+
+                <!-- Filter Radios (must stay siblings before .products-grid) -->
+                <input type="radio" name="filter" id="filter-all" class="filter-radio" checked>
+                <input type="radio" name="filter" id="filter-electronics" class="filter-radio">
+                <input type="radio" name="filter" id="filter-fashion" class="filter-radio">
+                <input type="radio" name="filter" id="filter-accessories" class="filter-radio">
+
+                <div class="filter-tabs" role="tablist" aria-label="Filter products by category">
+                    <label for="filter-all" class="filter-tab">All Pieces</label>
+                    <label for="filter-electronics" class="filter-tab">Electronics</label>
+                    <label for="filter-fashion" class="filter-tab">Fashion</label>
+                    <label for="filter-accessories" class="filter-tab">Accessories</label>
+                </div>
+
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <article class="product-card cat-electronics">
+                        <div class="product-media tone-sand">
+                            <span class="badge badge-dark">Best Seller</span>
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <path d="M26 70V54a34 34 0 0 1 68 0v16" stroke="#27221a" stroke-width="8"
+                                    stroke-linecap="round" />
+                                <rect x="18" y="64" width="20" height="34" rx="8" fill="#d2942d" />
+                                <rect x="82" y="64" width="20" height="34" rx="8" fill="#d2942d" />
+                                <rect x="23" y="70" width="10" height="22" rx="4" fill="#f3ede2" />
+                                <rect x="87" y="70" width="10" height="22" rx="4" fill="#f3ede2" />
+                            </svg>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">Electronics</span>
+                            <h3 class="product-title">Wireless ANC Headphones</h3>
+                            <div class="product-rating">★★★★★ <span>(412)</span></div>
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price-now">₹4,999</span>
+                                    <span class="price-old">₹7,499</span>
+                                </div>
+                                <label for="cart-toggle" class="add-btn">Add to Cart</label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product 2 -->
+                    <article class="product-card cat-electronics">
+                        <div class="product-media tone-amber">
+                            <span class="badge badge-amber">New</span>
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <rect x="44" y="10" width="32" height="22" rx="6" fill="#8b6331" />
+                                <rect x="44" y="88" width="32" height="22" rx="6" fill="#8b6331" />
+                                <rect x="34" y="28" width="52" height="64" rx="14" fill="#27221a" />
+                                <rect x="40" y="34" width="40" height="52" rx="10" fill="#f5f0e8" />
+                                <polyline points="60,46 60,60 70,66" stroke="#d2942d" stroke-width="4"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <rect x="86" y="48" width="5" height="16" rx="2" fill="#d2942d" />
+                            </svg>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">Electronics</span>
+                            <h3 class="product-title">Smart Fitness Watch Pro</h3>
+                            <div class="product-rating">★★★★★ <span>(289)</span></div>
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price-now">₹3,299</span>
+                                    <span class="price-old">₹4,999</span>
+                                </div>
+                                <label for="cart-toggle" class="add-btn">Add to Cart</label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product 3 -->
+                    <article class="product-card cat-fashion">
+                        <div class="product-media tone-clay">
+                            <span class="badge badge-amber">-30%</span>
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <path d="M42 26c0-10 36-10 36 0l20 14-12 20-10-6v44H44V54l-10 6-12-20 20-14z"
+                                    fill="#5e4b36" />
+                                <path d="M48 26c0 10 24 10 24 0" stroke="#e5d8c8" stroke-width="4"
+                                    stroke-linecap="round" />
+                                <rect x="48" y="68" width="24" height="14" rx="4" fill="#8b6f4e" />
+                            </svg>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">Fashion</span>
+                            <h3 class="product-title">Oversized Cotton Hoodie</h3>
+                            <div class="product-rating">★★★★☆ <span>(174)</span></div>
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price-now">₹1,399</span>
+                                    <span class="price-old">₹1,999</span>
+                                </div>
+                                <label for="cart-toggle" class="add-btn">Add to Cart</label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product 4 -->
+                    <article class="product-card cat-fashion">
+                        <div class="product-media tone-espresso">
+                            <span class="badge badge-outline">Popular</span>
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <path d="M18 74c6-20 20-34 30-34l16 18h26c10 0 14 8 14 16v8H18v-8z" fill="#a87c4f" />
+                                <rect x="16" y="80" width="90" height="12" rx="6" fill="#27221a" />
+                                <line x1="48" y1="54" x2="60" y2="54" stroke="#f5f0e8" stroke-width="3"
+                                    stroke-linecap="round" />
+                                <line x1="54" y1="62" x2="66" y2="62" stroke="#f5f0e8" stroke-width="3"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">Fashion</span>
+                            <h3 class="product-title">Minimalist Canvas Sneakers</h3>
+                            <div class="product-rating">★★★★★ <span>(340)</span></div>
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price-now">₹2,499</span>
+                                    <span class="price-old">₹3,299</span>
+                                </div>
+                                <label for="cart-toggle" class="add-btn">Add to Cart</label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product 5 -->
+                    <article class="product-card cat-accessories">
+                        <div class="product-media tone-olive">
+                            <span class="badge badge-dark">Best Seller</span>
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <path d="M46 28a14 14 0 0 1 28 0" stroke="#27221a" stroke-width="6"
+                                    stroke-linecap="round" />
+                                <rect x="30" y="28" width="60" height="72" rx="16" fill="#6b6346" />
+                                <rect x="38" y="64" width="44" height="24" rx="8" fill="#d2942d" />
+                                <rect x="52" y="42" width="16" height="8" rx="4" fill="#e5dec9" />
+                            </svg>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">Accessories</span>
+                            <h3 class="product-title">Urban Roll-Top Backpack</h3>
+                            <div class="product-rating">★★★★★ <span>(218)</span></div>
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price-now">₹1,899</span>
+                                    <span class="price-old">₹2,699</span>
+                                </div>
+                                <label for="cart-toggle" class="add-btn">Add to Cart</label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product 6 -->
+                    <article class="product-card cat-accessories">
+                        <div class="product-media tone-linen">
+                            <span class="badge badge-amber">New</span>
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <rect x="16" y="46" width="38" height="28" rx="10" fill="#27221a" stroke="#d2942d"
+                                    stroke-width="3" />
+                                <rect x="66" y="46" width="38" height="28" rx="10" fill="#27221a" stroke="#d2942d"
+                                    stroke-width="3" />
+                                <path d="M54 56h12" stroke="#d2942d" stroke-width="5" stroke-linecap="round" />
+                                <line x1="26" y1="54" x2="36" y2="64" stroke="#d2942d" stroke-width="2.5"
+                                    stroke-linecap="round" />
+                                <line x1="76" y1="54" x2="86" y2="64" stroke="#d2942d" stroke-width="2.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">Accessories</span>
+                            <h3 class="product-title">Polarized Aviator Shades</h3>
+                            <div class="product-rating">★★★★☆ <span>(129)</span></div>
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price-now">₹1,199</span>
+                                    <span class="price-old">₹1,799</span>
+                                </div>
+                                <label for="cart-toggle" class="add-btn">Add to Cart</label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product 7 -->
+                    <article class="product-card cat-electronics">
+                        <div class="product-media tone-gold">
+                            <span class="badge badge-amber">-25%</span>
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <rect x="24" y="34" width="72" height="52" rx="14" fill="#9a6b28" />
+                                <circle cx="46" cy="60" r="14" fill="#27221a" />
+                                <circle cx="46" cy="60" r="6" fill="#d2942d" />
+                                <circle cx="78" cy="60" r="10" fill="#27221a" />
+                                <circle cx="78" cy="60" r="4" fill="#d2942d" />
+                                <rect x="48" y="28" width="24" height="6" rx="3" fill="#27221a" />
+                            </svg>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">Electronics</span>
+                            <h3 class="product-title">Bluetooth Bass Speaker</h3>
+                            <div class="product-rating">★★★★★ <span>(195)</span></div>
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price-now">₹2,199</span>
+                                    <span class="price-old">₹2,899</span>
+                                </div>
+                                <label for="cart-toggle" class="add-btn">Add to Cart</label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Product 8 -->
+                    <article class="product-card cat-accessories">
+                        <div class="product-media tone-walnut">
+                            <span class="badge badge-dark">Limited</span>
+                            <svg viewBox="0 0 120 120" fill="none">
+                                <rect x="20" y="36" width="80" height="50" rx="10" fill="#4a3723" />
+                                <path d="M68 50h36v22H68a11 11 0 0 1 0-22z" fill="#7c562c" />
+                                <circle cx="74" cy="61" r="4" fill="#d2942d" />
+                                <line x1="28" y1="44" x2="92" y2="44" stroke="#a87c4f" stroke-width="2"
+                                    stroke-dasharray="4 4" />
+                            </svg>
+                        </div>
+                        <div class="product-body">
+                            <span class="product-cat">Accessories</span>
+                            <h3 class="product-title">Leather Bi-Fold Wallet</h3>
+                            <div class="product-rating">★★★★☆ <span>(96)</span></div>
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price-now">₹899</span>
+                                    <span class="price-old">₹1,299</span>
+                                </div>
+                                <label for="cart-toggle" class="add-btn">Add to Cart</label>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promo Banner -->
+        <section id="deals">
+            <div class="container">
+                <div class="promo-banner">
+                    <div>
+                        <span class="eyebrow">Limited Time</span>
+                        <h2>Seasonal Privilege — Flat 15% Off</h2>
+                        <p>Apply coupon <span class="promo-code">DEMO15</span> at checkout on orders above ₹1,499.</p>
+                    </div>
+                    <a href="#products" class="btn btn-dark">Shop the Offer</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Shop With Us -->
+        <section>
+            <div class="container">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3>Express Delivery</h3>
+                        <p>Complimentary shipping within 2–4 business days above ₹999.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Secure Checkout</h3>
+                        <p>UPI, cards, and net banking protected with end-to-end encryption.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">↩️</div>
+                        <h3>7-Day Returns</h3>
+                        <p>Calm, hassle-free returns and prompt refunds on eligible items.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Concierge Care</h3>
+                        <p>Dedicated customer support ready whenever you need guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section>
+            <div class="container">
+                <div class="newsletter">
+                    <span class="eyebrow">Private List</span>
+                    <h2>Receive Early Access &amp; Quiet Drops</h2>
+                    <p>Join 20,000+ subscribers for first notice on seasonal releases and member privileges.</p>
+                    <form class="newsletter-form" action="#home">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo" style="color: #fbf7ef;">
+                        <span class="logo-mark">D</span>
+                        Demo <span>Store</span>
+                    </a>
+                    <p>Curated essentials crafted with warm, enduring materials for modern everyday living.</p>
+                </div>
+
+                <div>
+                    <h4>Collection</h4>
+                    <ul>
+                        <li><a href="#products">Electronics</a></li>
+                        <li><a href="#products">Fashion</a></li>
+                        <li><a href="#products">Accessories</a></li>
+                        <li><a href="#deals">Seasonal Offers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact">Help Center</a></li>
+                        <li><a href="#contact">Track Order</a></li>
+                        <li><a href="#contact">Returns &amp; Refunds</a></li>
+                        <li><a href="#contact">Shipping Info</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: support@demostore.in</li>
+                        <li>Phone: +91 98765 43210</li>
+                        <li>Mon – Sat, 9 AM – 8 PM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Demo Store. All rights reserved.</span>
+                <span>Made by: Soumya Srivastava &bull; Admission No: 2026B15310335</span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
