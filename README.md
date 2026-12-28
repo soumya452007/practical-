@@ -18,6 +18,8 @@ practical-/
 ├── assignments/
 │   └── assignment 1.html
 ├── practical1.html
+├── website.html
+├── bg.jpg
 ├── demo.py
 ├── hello.py
 ├── hello.cpp
@@ -40,6 +42,7 @@ practical-/
 
 | File | Title | Description |
 |------|-------|-------------|
+| [website.html](./website.html) | Demo Store — E-Commerce Website | Responsive HTML & CSS storefront with full-screen background ([bg.jpg](./bg.jpg)), chalk-black & amber theme, pure-CSS category filtering, and slide-over cart drawer |
 | [practical1.html](./practical1.html) | Importance of Technology | Basic page with headings, unordered list, `<sup>`, `<sub>`, `<del>`, `<ins>`, `<small>`, and footer |
 | [assignment 1.html](./assignments/assignment%201.html) | Hello, Web! | First HTML page with basic boilerplate, heading, and paragraph |
 
